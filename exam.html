@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Питання на екзамен — Блог Викладача</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #4f6bbb; --dark: #1f2937; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f7f7f7; color: var(--dark); }
+
+    /* ---------- Шапка ---------- */
+    .header {
+      background: var(--blue);
+      height: 72px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-top: 2px solid #2f3e6b;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 18px; font-weight: bold;
+      text-decoration: none; white-space: nowrap;
+    }
+    .logo svg { width: 24px; height: 24px; fill: #fff; }
+
+    .nav {
+      flex: 1; display: flex; justify-content: center;
+      gap: 63px; padding-right: 150px;
+    }
+    .nav a {
+      color: #fff; font-size: 13px;
+      text-decoration: underline; text-underline-offset: 3px;
+      transition: opacity .2s;
+    }
+    .nav a:hover { opacity: .7; }
+    .nav .kahoot { font-family: "Times New Roman", serif; }
+
+    /* ---------- Головний екран ---------- */
+    .hero {
+      text-align: center;
+      padding: 90px 20px 80px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: .5px;
+      margin-top: 2px;
+    }
+    .hero p {
+      max-width: 520px;
+      margin: 55px auto 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .hero p span { color: var(--blue); }
+
+    .btn {
+      display: inline-block;
+      margin-top: 55px;
+      padding: 14px 36px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 17px;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: #3f5aa6; transform: translateY(-2px); }
+
+    /* ---------- Демо-розділи (щоб було що гортати) ---------- */
+    .section {
+      min-height: 400px;
+      padding: 60px 20px;
+      text-align: center;
+      border-top: 1px solid #e3e3e3;
+    }
+    .section h3 { font-size: 28px; font-weight: 400; color: var(--blue); }
+
+
+    /* ---------- Блок «Що ви отримаєте» ---------- */
+    /* форма з пікселізованими краями вже є у самому фото (прозорі ділянки) */
+    .benefits {
+      position: relative;
+      padding: 0;
+      min-height: 0;
+      border-top: none;
+      background: transparent;
+    }
+    .benefits .bg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 520px;
+      object-fit: cover;
+    }
+    .benefits .content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding-top: 18%;
+    }
+    .benefits h3 {
+      color: #fff; font-size: 34px; font-weight: 400; line-height: 1.2;
+    }
+    .chips { margin-top: 60px; }
+    .chip-row { display: flex; justify-content: center; gap: 9px; margin-bottom: 8px; flex-wrap: wrap; }
+    .chip {
+      background: #fff; color: var(--dark);
+      font-size: 14px; line-height: 42px;
+      padding: 0 16px; min-width: 120px;
+      border-radius: 10px;
+      text-align: center;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chip.gap-l { margin-right: 118px; }
+
+
+    /* ---------- Про викладача ---------- */
+    .teacher { padding: 40px 20px 90px; }
+    .teacher-head { text-align: center; }
+    .teacher-head h2 { font-size: 48px; font-weight: 400; line-height: 1.2; }
+    .teacher-head h3 { font-size: 44px; font-weight: 400; color: var(--blue); line-height: 1.2; }
+
+    .teacher-body {
+      max-width: 1300px;
+      margin: 60px auto 0;
+      display: grid;
+      grid-template-columns: 400px 330px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .teacher-photo {
+      width: 100%;
+      height: auto;          /* без обрізання: фото показується повністю */
+      border-radius: 28px;
+      display: block;
+    }
+    .teacher-text .lead { font-size: 18px; line-height: 1.4; }
+    .teacher-text .desc { margin-top: 14px; font-size: 15px; line-height: 1.4; color: #6b7280; }
+    .teacher-text .desc span { color: var(--blue); }
+    .teacher-pic { width: 100%; max-width: 460px; justify-self: end; align-self: end; }
+
+    @media (max-width: 1000px) {
+      .teacher-body { grid-template-columns: 1fr; max-width: 460px; }
+      .teacher-pic { justify-self: center; }
+      .teacher-head h2 { font-size: 34px; }
+      .teacher-head h3 { font-size: 28px; }
+    }
+
+
+    /* ---------- Матеріали + Перевірка знань + Kahoot (спільний фон) ---------- */
+    .stack { position: relative; margin-top: 40px; }
+    .stack .bg { display: block; width: 100%; height: auto; min-height: 900px; object-fit: cover; }
+    .stack .layer { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .stack .zone { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
+    .zone-materials { flex: 36; justify-content: center; padding-top: 6% !important; }
+    .zone-tests     { flex: 31; justify-content: flex-start; padding-top: 7vw !important; }
+    .zone-kahoot    { flex: 33; justify-content: center; padding-bottom: 10vw !important; }
+    .stack h3 { font-size: clamp(34px, 3.2vw, 52px); font-weight: 400; margin-bottom: 14px; }
+    .zone-materials h3 { color: var(--dark); }
+    .zone-tests h3 { color: #fff; margin-bottom: 70px; }
+    .zone-materials p { max-width: 56vw; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.45; color: var(--dark); }
+
+    .module-links { position: relative; width: min(640px, 90%); height: 220px; margin-top: 36px; }
+    .module-links a {
+      position: absolute; background: #fff; color: #555; text-decoration: none;
+      font-size: clamp(16px, 1.2vw, 20px); line-height: 54px; padding: 0 30px; min-width: 210px;
+      border-radius: 10px; transition: transform .2s, box-shadow .2s;
+    }
+    .module-links a:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+    .module-links a:nth-child(1) { left: 0;   top: 0; }
+    .module-links a:nth-child(2) { left: 50%; top: 68px; transform: translateX(-50%); }
+    .module-links a:nth-child(2):hover { transform: translateX(-50%) translateY(-2px); }
+    .module-links a:nth-child(3) { right: 0;  top: 0; }
+    .module-links a:nth-child(4) { left: 50%; top: 162px; transform: translateX(-50%); }
+    .module-links a:nth-child(4):hover { transform: translateX(-50%) translateY(-2px); }
+
+    .tests-flow {
+      --cg: clamp(40px, 5.4vw, 64px);   /* відстань між кнопками по горизонталі (там стрілка) */
+      --rg: 40px;                        /* відстань між рядами (там стрілка вниз) */
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: var(--cg);
+      row-gap: var(--rg);
+      width: min(1010px, 88%);
+      align-items: center;
+    }
+    .test {
+      position: relative; background: #dcbd74; color: var(--dark);
+      font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(18px, 1.9vw, 26px); line-height: 62px; text-align: center;
+      border-radius: 18px; text-decoration: none;
+      transition: box-shadow .2s;
+    }
+    .test:hover, .test:focus-visible { outline: none; box-shadow: 0 0 0 3px #4aa3f0; }
+    .test.exam {
+      grid-column: 3 / span 2; justify-self: start; width: 63%;
+      font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: clamp(15px, 1.5vw, 20px);
+    }
+
+    /* стрілки з тонкою лінією */
+    .test::after { content: ""; position: absolute; background-repeat: no-repeat; background-position: center; background-size: 100% 100%; }
+    .test.r::after, .test.l::after { top: 50%; width: var(--cg); height: 20px; margin-top: -10px; }
+    .test.r::after {
+      left: 100%;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'><path d='M0 10H62M52 2l10 8-10 8' fill='none' stroke='%23dcbd74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    }
+    .test.l::after {
+      right: 100%;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'><path d='M64 10H2M12 2L2 10l10 8' fill='none' stroke='%23dcbd74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    }
+    .test.d::after {
+      top: 100%; left: 50%; width: 20px; height: var(--rg); margin-left: -10px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40'><path d='M10 0V38M2 28l8 10 8-10' fill='none' stroke='%23dcbd74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    }
+
+    .kahoot-btn { display: inline-block; transition: transform .25s; }
+    .kahoot-btn:hover { transform: scale(1.06) rotate(-2deg); }
+    .kahoot-btn img { display: block; width: min(680px, 85vw); height: auto; }
+
+
+    /* ---------- Інтерактивні завдання (QR-коди) ---------- */
+    .interactive { padding: 50px 20px 90px; text-align: center; }
+    .interactive h3 { font-size: clamp(30px, 2.6vw, 42px); font-weight: 400; color: var(--dark); }
+    .qr-grid {
+      max-width: 820px;
+      margin: 50px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px 40px;
+    }
+    .qr-item { display: flex; flex-direction: column; align-items: center; }
+    .qr-item img { display: block; width: clamp(150px, 15vw, 200px); height: auto; }
+    .qr-item figcaption { margin-top: 6px; font-size: 16px; color: var(--dark); }
+
+    @media (max-width: 600px) { .qr-grid { gap: 40px 16px; } }
+
+
+    /* ---------- Контакти ---------- */
+    /* синій фон і ступінчаста межа — у самому фото «фон 3.png» */
+    .contacts { position: relative; color: #fff; text-align: center; }
+    .contacts .bg { display: block; width: 100%; height: auto; min-height: 420px; object-fit: cover; object-position: center bottom; }
+    .contacts .content {
+      position: absolute; left: 0; right: 0; bottom: 0; top: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding-top: 18%;
+    }
+    .contacts p { font-size: clamp(18px, 1.7vw, 26px); letter-spacing: .5px; }
+    .contacts .mail {
+      display: inline-block; margin-top: 42px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(20px, 1.9vw, 28px); color: #fff;
+      text-decoration: underline; text-underline-offset: 5px;
+      transition: opacity .2s;
+    }
+    .contacts .mail:hover { opacity: .75; }
+    .contacts .social { display: block; width: 50px; margin: 40px auto 0; transition: transform .2s; }
+    .contacts .social:hover { transform: scale(1.1); }
+    .contacts .social svg { display: block; width: 50px; height: 50px; }
+
+    /* ---------- Кнопка-меню (бургер) ---------- */
+    .burger { display: none; }
+
+    /* ---------- Кнопка «Вгору» ---------- */
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      background: var(--blue);
+      border: none;
+      border-radius: 8px;
+      transform: rotate(45deg) scale(.6);   /* ромб */
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s, background .2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,.2);
+    }
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotate(45deg) scale(1);
+    }
+    .to-top:hover { background: #3f5aa6; }
+    .to-top svg {
+      width: 22px; height: 22px;
+      stroke: #fff; fill: none; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+      transform: rotate(-45deg);            /* стрілка рівно вгору */
+    }
+
+    /* ---------- Мобільна версія ---------- */
+    @media (max-width: 760px) {
+      .header { height: 56px; flex-direction: row; justify-content: space-between; padding: 0 12px 0 14px; gap: 0; position: relative; z-index: 50; }
+      .logo { font-size: 15px; gap: 6px; }
+      .logo svg { width: 20px; height: 20px; }
+
+      .burger {
+        display: flex; flex-direction: column; justify-content: center; gap: 7px;
+        width: 42px; height: 42px; padding: 10px 8px;
+        background: none; border: 0; cursor: pointer;
+      }
+      .burger span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: transform .3s, opacity .3s; }
+      .header.open .burger span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+      .header.open .burger span:nth-child(2) { transform: translateY(-4.5px) rotate(-45deg); }
+
+      .nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0;
+        background: var(--blue);
+        max-height: 0; overflow: hidden;
+        transition: max-height .35s ease;
+        box-shadow: 0 12px 20px rgba(0,0,0,.18);
+      }
+      .header.open .nav { max-height: 400px; }
+      .nav a {
+        font-size: 17px; padding: 16px 20px; text-align: center; text-decoration: none;
+        border-top: 1px solid rgba(255,255,255,.22);
+      }
+      .nav a:active { background: rgba(255,255,255,.12); }
+
+      .hero { padding: 50px 20px 50px; }
+      .hero h1 { font-size: 36px; }
+      .hero h2 { font-size: 20px; }
+      .hero p { margin-top: 30px; font-size: 15px; }
+      .btn { margin-top: 36px; }
+
+      .exam-page { padding: 34px 16px 50px; }
+      .exam-list { font-size: 15px; padding-left: 1.8em; }
+      .contacts .bg { min-height: 400px; }
+      .contacts .content { padding-top: 26%; }
+      .contacts p { font-size: 17px; padding: 0 16px; }
+      .contacts .mail { margin-top: 26px; font-size: 20px; }
+      .contacts .social { margin-top: 28px; }
+    }
+  
+    /* ---------- Сторінка «Питання на екзамен» ---------- */
+    .exam-page { padding: 50px 20px 70px; }
+    .exam-page h1 { text-align: center; font-size: clamp(32px, 3vw, 48px); font-weight: 400; margin-bottom: 30px; }
+    .exam-list {
+      max-width: 1100px; margin: 0 auto; padding-left: 2.2em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(15px, 1.2vw, 18px); line-height: 1.45; color: var(--dark);
+    }
+    .exam-list li { margin-bottom: 2px; padding-left: 4px; }
+    .contacts .bg { margin-top: 0; }
+  </style>
+</head>
+<body id="top">
+
+  <header class="header">
+    <a href="index.html#top" class="logo">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7l-5 4V4a2 2 0 0 1 2-2z"/></svg>
+      Блог Викладача
+    </a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#teacher">Про викладача</a>
+      <a href="index.html#materials">Матеріали</a>
+      <a href="index.html#tests">Тести/<span class="kahoot">Kahoot</span></a>
+      <a href="index.html#games">Ігри</a>
+      <a href="index.html#contacts">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="exam-page">
+    <h1>Перелік питань на екзамен</h1>
+    <ol class="exam-list">
+        <li>Зародження, еволюція та етапи становлення політичної економії. Політекономічні напрями, школи і течії.</li>
+        <li>Предмет політичної економії. Політична економія як наука про виробничі відносини у взаємодії з продуктивними силами.</li>
+        <li>Метод політекономії. Загальнонаукові та спеціальні методи пізнання економічних процесів.</li>
+        <li>Функції політичної економії.</li>
+        <li>Економічні категорії та економічні закони.</li>
+        <li>Політична економія і економічна політика.</li>
+        <li>Зміст виробництва та його складові елементи. Фази суспільного виробництва.</li>
+        <li>Структура суспільного виробництва.</li>
+        <li>Основні чинники виробництва.</li>
+        <li>Суспільний продукт як результат суспільного виробництва.</li>
+        <li>Сутність і класифікація потреб та їх структура.</li>
+        <li>Роль виробництва в задоволенні економічних потреб суспільства. Блага та їх класифікація.</li>
+        <li>Економічний інтерес, його об’єкти та суб’єкти.</li>
+        <li>Економічна система суспільства: її суть, типи, структура.</li>
+        <li>Суть власності, її економічний та юридичний зміст.</li>
+        <li>Об’єкти та суб’єкти власності.</li>
+        <li>Роль власності в системі економічних відносин.</li>
+        <li>Еволюція типів і форм власності. Основні тенденції у відносинах власності на сучасному етапі.</li>
+        <li>Роздержавлення та приватизація власності в Україні.</li>
+        <li>Основні форми економічного життя людей. Натуральне господарство.</li>
+        <li>Товарне виробництво, його еволюція та типи.</li>
+        <li>Товар і його властивості.</li>
+        <li>Теорії вартості та їх різновиди.</li>
+        <li>Закон вартості, його функції.</li>
+        <li>Походження і сутність грошей.</li>
+        <li>Функції грошей.</li>
+        <li>Грошовий обіг і його закони.</li>
+        <li>Поняття ринку, його характерні риси та функції.</li>
+        <li>Структура та види ринку.</li>
+        <li>Ринкова інфраструктура, її елементи та функції.</li>
+        <li>Ринковий механізм та його основні елементи.</li>
+        <li>Конкуренція і ринок. Основні види конкуренції.</li>
+        <li>Монополія та її види. Економічні наслідки монополізму.</li>
+        <li>Антимонопольне законодавство і антимонопольна політика.</li>
+        <li>Підприємство, як первинна ланка ринкової економіки. Види підприємств.</li>
+        <li>Підприємництво, його суть та принципи.</li>
+        <li>Функції та форми підприємництва.</li>
+        <li>Домогосподарство і його місце в економічній системі суспільства.</li>
+        <li>Доходи домогосподарств, їх розподіл. Витрати та заощадження домашніх господарств.</li>
+        <li>Капітал як економічна категорія товарного виробництва. Постійний і змінний капітал.</li>
+        <li>Кругообіг капіталу.</li>
+        <li>Робоча сила як товар. Процес створення додаткової вартості.</li>
+        <li>Заробітна плата як перетворена форма вартості товару – робоча сила.</li>
+        <li>Форми і системи заробітної плати.</li>
+        <li>Витрати виробництва, їх суть і види.</li>
+        <li>Прибуток як перетворена форма додаткової вартості.</li>
+        <li>Торговий капітал і торговий прибуток.</li>
+        <li>Позичковий капітал і позичковий відсоток.</li>
+        <li>Кредит та кредитні відносини.</li>
+        <li>Аграрна сфера виробництва та її особливості. Рентні відносини.</li>
+        <li>Суспільне відтворення: сутність і види.</li>
+        <li>Сукупний суспільний продукт як результат суспільного виробництва. Структура суспільного продукту.</li>
+        <li>Система національних рахунків та її характеристика.</li>
+        <li>Основні макроекономічні показники.</li>
+        <li>Безробіття, його сутність і типи. Соціально–економічні наслідки безробіття.</li>
+        <li>Поняття світового господарства та етапи його розвитку.</li>
+        <li>Структура світового господарства.</li>
+        <li>Форми міжнародних економічних відносин: міжнародна торгівля, міжнародний рух капіталу, міжнародна міграція робочої сили.</li>
+        <li>Сутність, причини виникнення та класифікація глобальних проблем.</li>
+        <li>Причини загострення глобальних проблем, міжнародне співробітництво у їх розв’язанні.</li>
+    </ol>
+  </main>
+
+  <footer class="contacts" id="contacts">
+      <img class="bg" src="%D1%84%D0%BE%D0%BD%203.png" alt="">
+      <div class="content">
+        <p>З усіх питань звертайтеся на електронну пошту</p>
+        <a class="mail" href="mailto:surnykn@gmail.com">surnykn@gmail.com</a>
+
+        <a class="social" href="https://www.facebook.com/share/1CuaCBeKwv/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path fill="#fff" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.02 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.09 24 12.07z"/></svg>
+        </a>
+      </div>
+    </footer>
+
+  <!-- Кнопка «Вгору» -->
+  <button class="to-top" id="toTop" aria-label="Нагору">
+    <svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    const toTop = document.getElementById('toTop');
+
+    // кнопка «Вгору» з'являється після прокручування на 300px
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 300);
+    });
+
+    // власна плавна прокрутка: повільний старт, розгін, м'яке гальмування
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let rafId;
+
+    function smoothScrollTo(targetY, duration = 1100) {
+      cancelAnimationFrame(rafId);
+      const startY = window.scrollY;
+      const dist = targetY - startY;
+      if (reduceMotion || Math.abs(dist) < 2) { window.scrollTo(0, targetY); return; }
+      const time = Math.min(1700, Math.max(700, duration * Math.min(1, Math.abs(dist) / 1500 + 0.4)));
+      let start;
+      const step = now => {
+        start = start || now;
+        const p = Math.min((now - start) / time, 1);
+        window.scrollTo(0, startY + dist * easeInOut(p));
+        if (p < 1) rafId = requestAnimationFrame(step);
+      };
+      rafId = requestAnimationFrame(step);
+    }
+
+    // зупиняємо анімацію, якщо користувач сам гортає
+    ['wheel', 'touchstart', 'keydown'].forEach(ev =>
+      window.addEventListener(ev, () => cancelAnimationFrame(rafId), { passive: true }));
+
+
+    // мобільне меню (бургер)
+    const headerEl = document.querySelector('.header');
+    const burger = document.getElementById('burger');
+    function setMenu(open) {
+      headerEl.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    }
+    burger.addEventListener('click', () => setMenu(!headerEl.classList.contains('open')));
+    document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) setMenu(false); });
+
+    // кнопка «Вгору»
+    toTop.addEventListener('click', () => smoothScrollTo(0));
+
+    // посилання меню та кнопки на цій же сторінці (#розділ)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length < 2) return;
+        const el = id === '#top' ? document.body : document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        const y = id === '#top' ? 0 : el.getBoundingClientRect().top + window.scrollY;
+        smoothScrollTo(y);
+        history.replaceState(null, '', id);
+      });
+    });
+  </script>
+</body>
