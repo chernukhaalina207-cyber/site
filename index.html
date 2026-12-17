@@ -153,7 +153,12 @@
 
     @media (max-width: 1000px) {
       .teacher-body { grid-template-columns: 1fr; max-width: 460px; }
-      .teacher-pic { justify-self: center; }
+      /* порядок: підпис -> фото -> опис -> картинка */
+      .teacher-text { display: contents; }
+      .teacher-text .lead { order: 1; }
+      .teacher-photo { order: 2; }
+      .teacher-text .desc { order: 3; margin-top: 0; }
+      .teacher-pic { order: 4; justify-self: end; max-width: 78%; margin-top: 0; }
       .teacher-head h2 { font-size: 34px; }
       .teacher-head h3 { font-size: 28px; }
     }
@@ -283,7 +288,7 @@
     .to-top {
       position: fixed;
       right: 22px;
-      bottom: 22px;
+      top: 22px;
       width: 42px;
       height: 42px;
       background: var(--blue);
@@ -355,8 +360,15 @@
       .chip.gap-l { margin-right: 0; }
 
       /* про викладача */
-      .teacher { padding: 30px 20px 60px; }
-      .teacher-body { margin-top: 36px; gap: 24px; }
+      .teacher { padding: 30px 18px 0; }
+      .stack { margin-top: 0; }
+      .teacher-head h2 { font-size: 40px; }
+      .teacher-head h3 { font-size: 25px; }
+      .teacher-body { margin-top: 26px; gap: 22px; max-width: none; }
+      .teacher-text .lead { font-size: 20px; line-height: 1.4; }
+      .teacher-text .desc { font-size: 17px; line-height: 1.45; }
+      .teacher-pic { max-width: 58%; }
+      .teacher-photo { border-radius: 28px; }
 
       /* матеріали / тести / kahoot на спільному фоні */
       .stack .bg { min-height: 2000px; }
@@ -364,7 +376,7 @@
       .zone-materials p { max-width: 90%; font-size: 16px; }
       .module-links { width: 100%; height: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 26px; }
       .module-links a { position: static !important; transform: none !important; font-size: 17px; line-height: 50px; min-width: 220px; text-align: center; }
-      .zone-tests { padding-top: 22vw !important; }
+      .zone-tests { padding-top: 8vw !important; }
       .zone-tests h3 { margin-bottom: 40px; }
 
       .tests-flow { grid-template-columns: repeat(2, 1fr); --cg: 44px; --rg: 34px; width: min(330px, 86%); }
@@ -519,7 +531,7 @@
         <figure class="qr-item"><a class="qr-link" href="https://learningapps.org/view57539563" target="_blank" rel="noopener"><img src="%D0%BA%D1%80%D0%BE%D1%81%D0%B2%D0%BE%D1%80%D0%B4.png" alt="QR-код: Кросворд"><figcaption>Кросворд</figcaption></a></figure>
         <figure class="qr-item"><a class="qr-link" href="https://wordwall.net/uk/resource/125553471/походження-сутність-функції-грошей-та-інфляція" target="_blank" rel="noopener"><img src="%D0%BF%D1%80%D0%BE%D0%BF%D1%83%D1%89%D0%B5%D0%BD%D1%96%20%D1%81%D0%BB%D0%BE%D0%B2%D0%B0.png" alt="QR-код: Пропущені слова"><figcaption>Пропущені слова</figcaption></a></figure>
         <figure class="qr-item"><a class="qr-link" href="https://wordwall.net/uk/resource/125554256/підприємство-як-товаровиробник" target="_blank" rel="noopener"><img src="%D1%84%D0%BB%D0%B5%D1%88%D0%BA%D0%B0%D1%80%D1%82%D0%BA%D0%B8.png" alt="QR-код: Флешкартки"><figcaption>Флешкартки</figcaption></a></figure>
-        <figure class="qr-item"><a class="qr-link" href="https://wordwall.net/uk/resource/125556427/світове-господарство-та-глобальні-проблеми" target="_blank" rel="noopener"><img src="%D0%B2%D1%96%D0%B4%D0%BA%D1%80%D0%B8%D0%B9%D1%82%D0%B5%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82%D0%B8%D0%BA.png" alt="QR-код: Відкрийте блокнотик"><figcaption>Відкрийте блокнотик</figcaption></a></figure>
+        <figure class="qr-item"><a class="qr-link" href="https://wordwall.net/uk/resource/125556427/світове-господарство-та-глобальні-проблеми" target="_blank" rel="noopener"><img src="%D0%B2%D1%96%D0%B4%D0%BA%D1%80%D0%B8%D0%B9%D1%82%D0%B5%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82%D0%B8%D0%BA.png" onerror="this.onerror=null;this.src='%D0%B2%D1%96%D0%B4%D0%BA%D1%80%D0%B8%D0%B8%CC%86%D1%82%D0%B5%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82%D0%B8%D0%BA.png'" alt="QR-код: Відкрийте блокнотик"><figcaption>Відкрийте блокнотик</figcaption></a></figure>
       </div>
     </section>
     <footer class="contacts" id="contacts">
